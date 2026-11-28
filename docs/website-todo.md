@@ -56,7 +56,7 @@ Each step needs the one before it.
 - [ ] YouTube channel link in the footer (You send it, Claude adds it)
 - [ ] Read all the page text and change anything that doesn't sound like you (You)
 - [x] **Rename to Tracewinder Labs** (Claude): site header, footer, page titles, READMEs, the DVR board's silkscreen in the art. luci3D stays as the snake's name in the lore and your pilot handle
-- [ ] **New logo** (Claude drafts, You choose): two first proposals in `brand/logo/proposals/` (A: trace ouroboros, B: coil ouroboros); eight snake-free sketches in `brand/logo/sketches/`. Then the chosen mark goes on the site header, favicon and art
+- [ ] **New logo** (Claude drafts, You choose): two first proposals in `brand/logo/proposals/` (A: trace ouroboros, B: coil ouroboros); snake-free sketches in `brand/logo/sketches/` (set 1: traces and FPV gear; set 2: mazes, runes, artifacts). Then the chosen mark goes on the site header, favicon and art
 - [ ] Social-preview image with a full web address, so links shared on Discord, Reddit and so on show a picture (Claude, after the domain)
 - [ ] A 404 page in the site's style (Claude)
 - [ ] Phone home-screen icon (Claude)
