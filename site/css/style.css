@@ -59,13 +59,23 @@ code, .mono { font-family: var(--font-mono); font-size: 1em; color: var(--gold-h
   background: var(--mask-deep);
   border-bottom: 2px solid var(--trace-hi);
 }
-.site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
+.site-header .wrap {
+  display: flex; align-items: center; gap: 8px 24px; min-height: 64px; flex-wrap: wrap;
+  padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px;   /* keeps the logo off the screen edge on phones */
+}
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--silk); }
 .brand img { width: 48px; height: 48px; }
 .brand span { font-family: var(--font-silk); font-size: 20px; }
-.nav { display: flex; gap: 20px; margin-left: auto; flex-wrap: wrap; }
+.nav { display: flex; gap: 6px 20px; margin-left: auto; flex-wrap: wrap; }
 .nav a { font-family: var(--font-silk); font-size: 15px; color: var(--silk-shade); text-decoration: none; padding: 4px 0; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--silk); box-shadow: inset 0 -2px 0 var(--red); }
+
+@media (max-width: 640px) {             /* phones: one swipeable row of links, and the header scrolls away */
+  .site-header { position: static; }
+  .nav { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+}
 
 /* ---------------------------------------------------------- buttons: gold pads */
 .btn {
@@ -118,6 +128,7 @@ th { font-family: var(--font-silk); font-weight: 400; font-size: 14px; color: va
   background: var(--mask-deep); color: var(--teal);
 }
 .product .status.planned { color: var(--silk-shade); }
+.product .status.development { color: var(--gold); }
 .product .status.available { color: var(--mask-deep); background: var(--teal); }
 .product .price { font-family: var(--font-silk); font-size: 20px; margin: 0 0 12px; }
 .product .placeholder {
@@ -129,14 +140,14 @@ th { font-family: var(--font-silk); font-weight: 400; font-size: 14px; color: va
 /* ---------------------------------------------------------- game */
 .game { display: grid; gap: 24px; grid-template-columns: minmax(0, 560px) 1fr; align-items: start; }
 @media (max-width: 860px) { .game { grid-template-columns: 1fr; } }
-.game canvas { width: 100%; height: auto; display: block; background: var(--mask-deep); touch-action: none; outline: none; box-shadow: 0 0 0 2px var(--trace-hi); }
+.game canvas { width: 100%; height: auto; display: block; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background: var(--mask-deep); touch-action: none; outline: none; box-shadow: 0 0 0 2px var(--trace-hi); }
 .game canvas:focus-visible, .game canvas:focus { box-shadow: 0 0 0 2px var(--gold); }
 .hud { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--font-silk); font-size: 14px; color: var(--silk-shade); margin: 12px 0; }
 .hud b { color: var(--silk); font-weight: 400; }
 .maze-pick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 .maze-pick button { font-family: var(--font-silk); font-size: 14px; background: var(--trace); color: var(--silk); border: 0; padding: 8px 12px; cursor: pointer; box-shadow: inset 0 2px 0 var(--trace-hi); }
 .maze-pick button[aria-pressed="true"] { background: var(--gold); color: var(--mask-deep); box-shadow: inset 0 2px 0 var(--gold-hi); }
-.dpad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); gap: 6px; margin-top: 12px; user-select: none; }
+.dpad { -webkit-user-select: none; -webkit-touch-callout: none; display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); gap: 6px; margin-top: 12px; user-select: none; }
 .dpad button { font-family: var(--font-silk); font-size: 18px; background: var(--trace); color: var(--silk); border: 0; box-shadow: inset 0 2px 0 var(--trace-hi); touch-action: none; }
 .dpad button:active { background: var(--gold); color: var(--mask-deep); }
 .dpad .up { grid-column: 2; grid-row: 1; } .dpad .left { grid-column: 1; grid-row: 2; }
@@ -172,3 +183,32 @@ table.specs td { padding: 6px 0; }
 .notify input:disabled { opacity: 0.6; }
 .note { font-size: 15px; color: var(--silk-shade); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* store: products side by side */
+.store { align-items: start; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.store .card img { image-rendering: pixelated; }
+
+/* FAQ */
+.toc { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.toc a { font-family: var(--font-silk); font-size: 15px; }
+ol.steps { padding-left: 1.4em; margin: 0 0 16px; }
+ol.steps li { margin-bottom: 8px; padding-left: 4px; }
+pre {
+  font-family: var(--font-mono); font-size: 16px; line-height: 1.45; color: var(--gold-hi);
+  background: var(--mask-deep); box-shadow: inset 0 0 0 2px var(--trace-hi);
+  padding: 12px 16px; margin: 0 0 16px; overflow-x: auto; max-width: 100%;
+}
+table.config td:first-child, table.config td:last-child { white-space: nowrap; }
+section.block h3 { margin-top: 24px; }
+section.block h2 + h3, section.block h1 + p + h3 { margin-top: 8px; }
+
+/* phones and tablets: the whole maze on screen, the pad pinned under your thumb */
+@media (pointer: coarse) {
+  .game canvas { width: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; }
+  .dpad {
+    position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; margin: 0;
+    grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px);
+  }
+  .dpad button { background: rgba(36, 36, 44, 0.7); box-shadow: inset 0 0 0 2px var(--trace-hi); }
+  .game-page .site-footer { padding-bottom: 200px; }   /* room to scroll past the pad */
+}

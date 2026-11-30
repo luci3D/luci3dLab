@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · Tracewinder Labs</title>
+<meta name="description" content="open-dvr: a 20 x 20 mm analog FPV recorder that records every field, with gyro logging for Gyroflow and an on-board microphone. In development.">
+<meta property="og:title" content="Products · Tracewinder Labs">
+<meta property="og:description" content="open-dvr: a 20 x 20 mm analog FPV recorder that records every field, with gyro logging for Gyroflow and an on-board microphone. In development.">
+<meta property="og:image" content="img/dvr-board.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=dev">
+</head>
+<body>
+<!-- The company name appears in this header, the footer and each <title>: search for "Tracewinder Labs" to rename. -->
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img class="pixel" src="img/logo-48.png" alt="" width="48" height="48"><span>Tracewinder Labs</span></a>
+  <nav class="nav">
+    <a href="products.html" aria-current="page">Products</a>
+    <a href="dvr.html">open-dvr</a>
+    <a href="store.html">Store</a>
+    <a href="game.html">Game</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/luci3D/open-dvr">GitHub</a>
+  </nav>
+</div></header>
+<main>
+<section class="block"><div class="wrap split">
+  <div>
+    <div class="ref">U1</div>
+    <h1>open-dvr</h1>
+    <p class="silk kicker" style="color:var(--teal)">In development</p>
+    <p>A recorder that sits in your stack like any 20 x 20 board. It records every field your analog camera sends, logs the gyro for Gyroflow, and taps your video line in parallel, so it adds no latency and your feed keeps going even if the recorder doesn't.</p>
+    <div class="btns"><a class="btn" href="#notify">Get updates</a><a class="btn ghost" href="store.html">The DIY kit, available first</a></div>
+  </div>
+  <figure>
+    <img class="pixel" src="img/dvr-board.png" width="1120" height="840" alt="The open-dvr 20 x 20 board: RV1103 recorder, TP9950 decoder, NAND, gyro, microphone, microSD slot and a red REC light.">
+    <figcaption>The open-dvr 20 x 20 board. Concept render.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block"><div class="wrap split">
+  <div>
+    <div class="ref">J1</div>
+    <h2>Specs</h2>
+    <div class="table-scroll"><table class="specs">
+      <tr><th>Video</th><td>PAL 960 x 576 at 50 fps, NTSC 960 x 480 at 59.94 fps. Every field recorded; PAL or NTSC detected automatically</td></tr>
+      <tr><th>Files</th><td>H.264 in MPEG-TS clips that survive a power cut</td></tr>
+      <tr><th>Audio</th><td>On-board MEMS microphone, in sync with the video</td></tr>
+      <tr><th>Gyro</th><td>On-board IMU; a gyro log next to every clip, ready for Gyroflow stabilisation</td></tr>
+      <tr><th>Storage</th><td>microSD</td></tr>
+      <tr><th>Wiring</th><td>Parallel tap on the camera line: zero added latency, and your live feed never runs through the recorder</td></tr>
+      <tr><th>Power</th><td>Wide input, straight from your flight controller or the battery, with reverse-polarity protection</td></tr>
+      <tr><th>Size</th><td>20 x 20 mm mounting; a whoop-sized version later</td></tr>
+      <tr><th>Offload</th><td>Planned: download clips to your phone over WiFi after landing</td></tr>
+      <tr><th>Inside</th><td>Rockchip RV1103 recorder, Techpoint TP9950 video decoder</td></tr>
+      <tr><th>Software</th><td>Open source (GPL-3.0), the same recorder as the DIY kit</td></tr>
+    </table></div>
+    <p class="note">Targets for a board still in development. Final numbers once it's built and tested.</p>
+  </div>
+  <div>
+    <h3>Where it is now</h3>
+    <ul class="ticks">
+      <li>Release 0.9 records every field on a board you can already buy (<a href="dvr.html">the COOAI hack</a>)</li>
+      <li>Gyro logs line up with real footage in Gyroflow</li>
+      <li>The DIY kit's decoder board is designed and ready to order</li>
+      <li>Next: video on the Rockchip, then the all-in-one board</li>
+    </ul>
+    <p>Follow along in the <a href="https://github.com/luci3D/open-dvr/blob/main/ROADMAP.md">roadmap</a>.</p>
+  </div>
+</div></section>
+
+<section class="block" id="notify"><div class="wrap">
+  <div class="ref">TP2</div>
+  <h2>Get updates</h2>
+  <p>Leave your email and we'll write when there's news: the DIY kit going on sale, and the open-dvr board as it gets closer. Launch news only, and you can unsubscribe with one click.</p>
+  <form class="notify" data-notify method="post" target="_blank">
+    <label class="sr" for="notify-email">Email address</label>
+    <input id="notify-email" type="email" required placeholder="you@example.com" autocomplete="email">
+    <button class="btn" type="submit">Get updates</button>
+  </form>
+  <p class="note" data-notify-status aria-live="polite"></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><span class="silk">Tracewinder Labs</span><br>Analog FPV hardware, from Canada.</div>
+  <div><a href="https://github.com/luci3D/open-dvr">open-dvr on GitHub</a><br>Software under GPL-3.0</div>
+  <!-- TODO: add the YouTube channel link here once it's set -->
+</div></footer>
+<script src="js/products.js?v=dev"></script>
+<script src="js/notify.js?v=dev"></script>
+</body>
+</html>

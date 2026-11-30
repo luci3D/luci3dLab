@@ -23,6 +23,7 @@
   const hud = { time: document.getElementById("t"), len: document.getElementById("len"), win: document.getElementById("win") };
   let base, wall, W, H, px, py, trail, t0, done, dir = [1, 0], current = 1;
   const held = new Set();
+  let drag = null, dragDir = null;     // touch: drag a finger on the maze to steer
 
   function free(x, y) {
     const x0 = Math.round(x - R), x1 = Math.round(x + R), y0 = Math.round(y - R), y1 = Math.round(y + R);
@@ -78,8 +79,8 @@
 
   function step() {
     if (!base) return requestAnimationFrame(step);
-    if (!done && held.size) {
-      const k = [...held].pop();
+    const k = held.size ? [...held].pop() : dragDir;
+    if (!done && k) {
       const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k];
       dir = d;
       if (t0 === null) t0 = performance.now();
@@ -134,10 +135,28 @@
     held.delete(k); held.add(k);
   });
   window.addEventListener("keyup", (e) => { const k = KEYS[e.code]; if (k) held.delete(k); });
-  canvas.addEventListener("pointerdown", () => canvas.focus());
+  // Drag steering: the trace follows the way your finger last moved, and keeps going while you hold.
+  canvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    canvas.focus({ preventScroll: true });
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) < 10) return;
+    dragDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    canvas.addEventListener(ev, () => { drag = null; dragDir = null; });
+  }
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   document.querySelectorAll(".dpad button").forEach((b) => {
     const k = b.dataset.dir;
-    b.addEventListener("pointerdown", (e) => { e.preventDefault(); held.add(k); });
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); held.add(k); });
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
     for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, () => held.delete(k));
   });
   document.querySelectorAll(".maze-pick button").forEach((b) => b.addEventListener("click", () => { load(+b.dataset.maze); canvas.focus(); }));

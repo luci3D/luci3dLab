@@ -5,7 +5,8 @@ Tick items off here as they're done. **You** = only you can do it (accounts, mon
 
 ## Done
 
-- [x] Pages: home, open-dvr, the Lab (shop), zine maze game, font test page (`fonts.html`, not linked)
+- [x] Pages: home, Products, open-dvr, Store, zine maze game, FAQ, font test page (`fonts.html`, not linked). The old Lab address (`shop.html`) forwards to the Store
+- [x] Phones: header spacing, one swipeable row of links, touch controls in the game (drag on the maze, or the pinned pad)
 - [x] Live on GitHub Pages; every push to `main` publishes in a minute or two
 - [x] Fonts: Silkscreen headings, Doto (dot matrix) body text
 - [x] Browsers load fresh CSS/JS after every publish (no stale fonts)
@@ -41,7 +42,7 @@ Each step needs the one before it.
 ## 2. Before the DIY kit goes on sale
 
 - [ ] Tested numbers for the kit: resolution, frame rate, largest SD card (You). Claude replaces the asterisked specs in `site/js/products.js`
-- [ ] Kit photos (You). Claude adds them to the product card
+- [ ] Kit photos (You). Claude adds them to the product card (until then: a pixel render drawn from the PCB file)
 - [ ] Price (You)
 - [ ] Stripe account and a Payment Link for the kit (You)
 - [ ] PayPal Business account and a payment link (You; Stripe can't offer PayPal to Canadian businesses)
@@ -57,7 +58,9 @@ Each step needs the one before it.
 - [ ] Read all the page text and change anything that doesn't sound like you (You)
 - [x] **Rename to Tracewinder Labs** (Claude): site header, footer, page titles, READMEs, the DVR board's silkscreen in the art. luci3D stays as the snake's name in the lore and your pilot handle
 - [x] **New logo**: the maze chip (outline version, maze I), one colour, drawn at 48/32/24/16 px in `brand/logo/mazemark/` (transparent PNGs there for board silkscreen). On the site header and favicons. Earlier ideas kept in `brand/logo/proposals/`, `sketches/`, `mazechip/`
-- [ ] Put the mark on the art: the DVR board silkscreen in the clean scene, the boxes in the Line scene (Claude)
+- [x] Mark on the DVR concept board (clean scene) and on the real decoder board's back silkscreen (open-dvr repo)
+- [ ] Put the mark on the boxes in the Line scene (Claude)
+- [ ] Decoder board: export the JLC Gerbers again in KiCad before ordering (the logo changed) (You)
 - [ ] Social-preview image with a full web address, so links shared on Discord, Reddit and so on show a picture (Claude, after the domain)
 - [ ] A 404 page in the site's style (Claude)
 - [x] Phone home-screen icon

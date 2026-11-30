@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Tracewinder Labs</title>
+<meta name="description" content="Questions about the open-dvr COOAI board hack: how to install release 0.9 from the SD card, the button and LEDs, and every config.txt setting with examples.">
+<meta property="og:title" content="FAQ · Tracewinder Labs">
+<meta property="og:description" content="Questions about the open-dvr COOAI board hack: how to install release 0.9 from the SD card, the button and LEDs, and every config.txt setting with examples.">
+<meta property="og:image" content="img/clean.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=dev">
+</head>
+<body>
+<!-- The company name appears in this header, the footer and each <title>: search for "Tracewinder Labs" to rename. -->
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img class="pixel" src="img/logo-48.png" alt="" width="48" height="48"><span>Tracewinder Labs</span></a>
+  <nav class="nav">
+    <a href="products.html">Products</a>
+    <a href="dvr.html">open-dvr</a>
+    <a href="store.html">Store</a>
+    <a href="game.html">Game</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="https://github.com/luci3D/open-dvr">GitHub</a>
+  </nav>
+</div></header>
+<main>
+<section class="block"><div class="wrap">
+  <div class="ref">TP3</div>
+  <h1>FAQ</h1>
+  <p>Everything about running open-dvr 0.9 on the COOAI / BAYCKRC MINI DVR board.</p>
+  <ul class="toc">
+    <li><a href="#hack">The board hack</a></li>
+    <li><a href="#install">Installing release 0.9</a></li>
+    <li><a href="#leds">Button and LEDs</a></li>
+    <li><a href="#config">Settings: config.txt</a></li>
+    <li><a href="#help">If something's wrong</a></li>
+  </ul>
+  <div class="btns"><a class="btn" href="https://github.com/luci3D/open-dvr/releases">Release page on GitHub</a></div>
+</div></section>
+
+<section class="block" id="hack"><div class="wrap">
+  <h2>The board hack</h2>
+  <h3>Which board does it run on?</h3>
+  <p>The COOAI / BAYCKRC "MINI DVR", an analog FPV DVR board sold on AliExpress. It's printed on the board as <code>cooeye MINIDVR V1.2</code>.</p>
+  <h3>What does open-dvr change?</h3>
+  <p>The stock firmware's 50 and 60 fps files only hold 25 or 30 different pictures a second, and its audio drifts. open-dvr records every field (real 50 fps PAL, 59.94 fps NTSC) with the microphone in sync, in clips that survive a power cut. <a href="dvr.html">How it works</a>.</p>
+  <h3>Does it flash anything? Can I go back?</h3>
+  <p>Nothing is flashed. The stock firmware runs a file named <code>encrypt</code> from the SD card at power-on, and that's how our recorder starts. To go back for a while, make an empty file named <code>stock</code> (no <code>.txt</code>) in the top folder of the card; delete it to use open-dvr again. To go back for good, delete <code>encrypt</code> and the <code>dvr</code> folder. If open-dvr fails three times in a row right after starting, the original recorder starts by itself.</p>
+  <h3>Which stock firmware does it need?</h3>
+  <p>Release 0.9 was tested on stock firmware V2.4_20251208. Other versions may not run <code>encrypt</code>.</p>
+  <h3>Does it work with AHD cameras?</h3>
+  <p>Not yet. Use the original recorder for those (make the <code>stock</code> file).</p>
+</div></section>
+
+<section class="block" id="install"><div class="wrap split">
+  <div>
+    <h2>Installing release 0.9</h2>
+    <ol class="steps">
+      <li>Download <code>open-dvr-0.9.zip</code> from the <a href="https://github.com/luci3D/open-dvr/releases">release page</a>.</li>
+      <li>Put the DVR's SD card in your computer.</li>
+      <li>Extract the zip into the <b>top folder</b> of the card. <code>encrypt</code>, <code>config.txt</code> and the <code>dvr</code> folder must sit directly on the card, not inside another folder.</li>
+      <li>If the card already has a <code>config.txt</code>, your computer asks whether to replace it. Replace it to record at 20 Mbit/s in 5-minute clips, or keep yours.</li>
+      <li>Put the card back in the DVR and power it on.</li>
+    </ol>
+    <p>The red LED stays on. The blue LED blinks quickly about 10 times, then flashes once every 5 seconds: it's recording.</p>
+  </div>
+  <div>
+    <h3>The card should look like this</h3>
+<pre>SD card
+├── encrypt
+├── config.txt
+├── dvr/
+└── DCIM/          your clips appear here
+    ├── DVR_0001.ts
+    └── DVR_0002.ts</pre>
+    <h3>Playing the clips</h3>
+    <p>VLC plays the <code>.ts</code> files. For an MP4 that phones and editors accept, without losing quality:</p>
+<pre>ffmpeg -i DVR_0001.ts -c copy DVR_0001.mp4</pre>
+  </div>
+</div></section>
+
+<section class="block" id="leds"><div class="wrap">
+  <h2>Button and LEDs</h2>
+  <p>Recording starts by itself at power-on.</p>
+  <div class="table-scroll"><table>
+    <tr><th>Button</th><th>What it does</th></tr>
+    <tr><td>Short tap</td><td>Stop recording (the clip is closed properly), or start a new clip</td></tr>
+    <tr><td>Hold 2 s or longer</td><td>Nothing. The stock firmware formats the card after a 5 s hold; open-dvr never does</td></tr>
+  </table></div>
+  <div class="table-scroll"><table>
+    <tr><th>Blue LED</th><th>Means</th></tr>
+    <tr><td>One flash every 5 s</td><td>Recording</td></tr>
+    <tr><td>On all the time</td><td>Stopped with the button</td></tr>
+    <tr><td>Two flashes every 5 s</td><td>Card full or not writable. Tap the button to try again</td></tr>
+    <tr><td>Quick blinking</td><td>Starting up</td></tr>
+    <tr><td>Red LED on</td><td>The recorder is running</td></tr>
+  </table></div>
+  <p>If the camera is unplugged, recording carries on with a black picture, and the picture comes back when the camera is reconnected.</p>
+</div></section>
+
+<section class="block" id="config"><div class="wrap">
+  <h2>Settings: config.txt</h2>
+  <p>The settings live in <code>config.txt</code> in the top folder of the card, the same file the stock firmware uses. Open it with any text editor. It's read at power-on, so a change takes effect the next time you power the DVR.</p>
+  <ul class="ticks">
+    <li>One setting per line, written as <code>Name = value</code></li>
+    <li>Write the names exactly as shown: <code>MaxBitRate</code>, not <code>maxbitrate</code></li>
+    <li>You only need the lines you want to change. A missing line uses its default</li>
+  </ul>
+  <div class="table-scroll"><table class="config">
+    <tr><th>Name</th><th>What it does</th><th>Default</th><th>Example</th></tr>
+      <tr><td><code>MaxBitRate</code></td><td>Video quality in Mbit/s (whole number). Tested up to 20. Higher means a better picture and bigger files.</td><td><code>8</code></td><td><code>MaxBitRate = 20</code></td></tr>
+      <tr><td><code>FileIntervalTime</code></td><td>Clip length in minutes.</td><td><code>5</code></td><td><code>FileIntervalTime = 5</code></td></tr>
+      <tr><td><code>VideoFormat</code></td><td><code>PAL</code> or <code>NTSC</code> forces that standard; <code>AUTO</code> detects it.</td><td><code>AUTO</code></td><td><code>VideoFormat = NTSC</code></td></tr>
+      <tr><td><code>Audio</code></td><td><code>1</code> records the microphone, <code>0</code> doesn't.</td><td><code>1</code></td><td><code>Audio = 0</code></td></tr>
+      <tr><td><code>MicBoost</code></td><td><code>1</code> makes the microphone about 9 dB louder. Good for voices on the bench; propeller noise distorts with it.</td><td><code>0</code></td><td><code>MicBoost = 1</code></td></tr>
+      <tr><td><code>MicGain</code></td><td>Microphone gain step, 0 to 31.</td><td><code>3</code></td><td><code>MicGain = 2</code></td></tr>
+      <tr><td><code>AudioGain</code></td><td>Extra volume in dB, 0 to 30.</td><td><code>0</code></td><td><code>AudioGain = 6</code></td></tr>
+      <tr><td><code>LoopRecording</code></td><td><code>1</code>: when the card is nearly full, delete the oldest clips to make room. <code>0</code>: stop recording when the card is full.</td><td><code>0</code></td><td><code>LoopRecording = 1</code></td></tr>
+  </table></div>
+
+  <h3>Example: best picture (what the release ships)</h3>
+<pre>MaxBitRate = 20
+FileIntervalTime = 5
+UserOsd =</pre>
+  <p class="note"><code>UserOsd</code> belongs to the stock firmware; open-dvr ignores it.</p>
+
+  <h3>Example: long days on a small card</h3>
+<pre>MaxBitRate = 8
+FileIntervalTime = 10
+LoopRecording = 1</pre>
+  <p class="note">About 60 MB a minute, and when the card is nearly full the oldest clips make room. (Loop recording is new in 0.9 and hasn't been tested on a full card yet.)</p>
+
+  <h3>Example: NTSC camera, no sound</h3>
+<pre>MaxBitRate = 15
+VideoFormat = NTSC
+Audio = 0</pre>
+
+  <h3>Example: talking on the bench</h3>
+<pre>MicBoost = 1
+AudioGain = 6</pre>
+  <p class="note">Louder voices for build videos. Turn <code>MicBoost</code> off again before you fly: propeller noise distorts with it.</p>
+
+  <h3>How much fits on a card</h3>
+  <div class="table-scroll"><table>
+    <tr><th>MaxBitRate</th><th>Per minute</th><th>5-minute clip</th><th>64 GB card</th></tr>
+    <tr><td>8</td><td>60 MB</td><td>300 MB</td><td>About 17 hours</td></tr>
+    <tr><td>15</td><td>113 MB</td><td>560 MB</td><td>About 9 hours</td></tr>
+    <tr><td>20</td><td>150 MB</td><td>750 MB</td><td>About 7 hours</td></tr>
+  </table></div>
+</div></section>
+
+<section class="block" id="help"><div class="wrap">
+  <h2>If something's wrong</h2>
+  <h3>Nothing changed, the files are still .avi</h3>
+  <p>Check that <code>encrypt</code> and the <code>dvr</code> folder are in the top folder of the card, not inside another folder. Then check the stock firmware version (see above).</p>
+  <h3>How do I report a problem?</h3>
+  <p>open-dvr writes what it does to <code>dvr/log.txt</code> on the card. Open an <a href="https://github.com/luci3D/open-dvr/issues">issue on GitHub</a> and attach that file.</p>
+  <h3>What's not tested yet in 0.9?</h3>
+  <p>0.9 was tested on one board, with an analog FPV camera in PAL and NTSC, at 20 Mbit/s, on a FAT32 card. Stopping when the card is full, and <code>LoopRecording</code>, haven't been tested on a full card yet.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><span class="silk">Tracewinder Labs</span><br>Analog FPV hardware, from Canada.</div>
+  <div><a href="https://github.com/luci3D/open-dvr">open-dvr on GitHub</a><br>Software under GPL-3.0</div>
+  <!-- TODO: add the YouTube channel link here once it's set -->
+</div></footer>
+</body>
+</html>

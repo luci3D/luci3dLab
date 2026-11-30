@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>open-dvr · Tracewinder Labs</title>
-<meta name="description" content="An open-source recorder for analog FPV: every field recorded, power-cut-safe clips, in-sync audio. Now moving onto our own hardware.">
+<meta name="description" content="How open-dvr upcycles the COOAI / BAYCKRC MINI DVR into a real 50/60 fps recorder from the SD card, and where the project goes next.">
 <meta property="og:title" content="open-dvr · Tracewinder Labs">
-<meta property="og:description" content="An open-source recorder for analog FPV: every field recorded, power-cut-safe clips, in-sync audio. Now moving onto our own hardware.">
+<meta property="og:description" content="How open-dvr upcycles the COOAI / BAYCKRC MINI DVR into a real 50/60 fps recorder from the SD card, and where the project goes next.">
 <meta property="og:image" content="img/clean.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -22,9 +22,11 @@
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img class="pixel" src="img/logo-48.png" alt="" width="48" height="48"><span>Tracewinder Labs</span></a>
   <nav class="nav">
+    <a href="products.html">Products</a>
     <a href="dvr.html" aria-current="page">open-dvr</a>
-    <a href="shop.html">The Lab</a>
+    <a href="store.html">Store</a>
     <a href="game.html">Game</a>
+    <a href="faq.html">FAQ</a>
     <a href="https://github.com/luci3D/open-dvr">GitHub</a>
   </nav>
 </div></header>
@@ -32,49 +34,59 @@
 <section class="block"><div class="wrap">
   <div class="ref">U1</div>
   <h1>open-dvr</h1>
-  <p>An open-source recorder for analog FPV. It started as new firmware for a cheap DVR board you can already buy, and it's moving onto our own hardware.</p>
-  <div class="btns"><a class="btn" href="https://github.com/luci3D/open-dvr/releases">Download release 0.9</a><a class="btn ghost" href="https://github.com/luci3D/open-dvr">Source on GitHub</a></div>
+  <p>An open-source recorder for analog FPV. It started as a hack: new recording software for a cheap DVR board you can already buy. Now it's moving onto our own hardware.</p>
+  <div class="btns"><a class="btn" href="https://github.com/luci3D/open-dvr/releases">Download release 0.9</a><a class="btn ghost" href="faq.html#install">How to install</a><a class="btn ghost" href="https://github.com/luci3D/open-dvr">Source on GitHub</a></div>
 </div></section>
 
 <section class="block"><div class="wrap split">
   <div>
-    <h2>Release 0.9: the upcycled DVR</h2>
-    <p>Runs on the BAYCKRC / COOAI "MINI DVR" (Goke GK7202V300 with a Techpoint TP2850 decoder). Its stock firmware encodes one field of every frame twice and throws the other away, and its audio drifts. open-dvr fixes both, straight from the SD card.</p>
+    <div class="ref">U2</div>
+    <h2>The COOAI board hack</h2>
+    <p>The board is the COOAI / BAYCKRC "MINI DVR", a small analog FPV recorder sold on AliExpress (printed on the board: <code>cooeye MINIDVR V1.2</code>). Its chip markings are sanded off; we identified them from software: a Goke GK7202V300 processor, a Techpoint TP2850 video decoder and a W25Q128 flash chip.</p>
+    <h3>What was wrong</h3>
     <ul class="ticks">
-      <li>Every field recorded: PAL 960 x 576 at 50 fps, NTSC 960 x 480 at 59.94 fps, detected automatically</li>
-      <li>H.264 in MPEG-TS, 5-minute clips that survive a power cut</li>
-      <li>On-board microphone as an MP3 track, in sync within one frame</li>
-      <li>microSD cards up to 512 GB</li>
-      <li>Nothing gets flashed: delete the files and the stock firmware is back</li>
+      <li>Its "50 fps" and "60 fps" files only hold 25 or 30 different pictures a second: it records one field of every frame twice and drops the other</li>
+      <li>The microphone drifts out of sync with the video</li>
+    </ul>
+    <h3>How the hack works</h3>
+    <p>At power-on, the stock firmware looks for a file named <code>encrypt</code> on the SD card and runs it. That's our way in. Our <code>encrypt</code> starts <code>dvrrec</code>, our own recorder, from the card's <code>dvr</code> folder instead of the stock one.</p>
+    <ul class="ticks">
+      <li>Nothing is flashed: the board's own memory is never written</li>
+      <li>Delete the files (or add an empty file named <code>stock</code>) and the original recorder is back</li>
+      <li>If our recorder fails three times in a row right after starting, the original one starts by itself, so the board always records</li>
     </ul>
   </div>
   <div class="card">
-    <h3>Get it running</h3>
-    <ol>
-      <li>Download <code>open-dvr-0.9.zip</code> from the <a href="https://github.com/luci3D/open-dvr/releases">Releases page</a>.</li>
-      <li>Extract it into the top folder of the board's SD card.</li>
-      <li>Power on.</li>
-    </ol>
-    <p class="muted">The zip has its own <code>README.txt</code> with the button, the LEDs and every setting.</p>
+    <h3>What release 0.9 records</h3>
+    <ul class="ticks">
+      <li>Every field: PAL 960 x 576 at 50 fps, NTSC 960 x 480 at 59.94 fps, detected automatically</li>
+      <li>H.264 in MPEG-TS, 5-minute clips; a power cut loses about a second at most</li>
+      <li>The on-board microphone as an MP3 track, in sync within one frame</li>
+      <li>Up to 20 Mbit/s, set in the stock <code>config.txt</code></li>
+      <li>The button stops and starts clips; the LEDs show what it's doing</li>
+    </ul>
+    <p class="muted">Tested on stock firmware V2.4_20251208 with analog cameras in PAL and NTSC. AHD cameras aren't supported yet.</p>
+    <div class="btns"><a class="btn" href="https://github.com/luci3D/open-dvr/releases">Get 0.9</a><a class="btn ghost" href="faq.html">FAQ and settings</a></div>
   </div>
 </div></section>
 
 <section class="block" id="next"><div class="wrap split">
   <div>
-    <h2>Next: our own hardware</h2>
-    <p>One recorder on Rockchip's RV1103 with a Techpoint decoder. The DVR taps your camera line in parallel: it adds zero latency, and if it ever crashes, your video keeps going.</p>
+    <div class="ref">U3</div>
+    <h2>The project: our own hardware</h2>
+    <p>The hack taught us how the video decoder really behaves, and that's what makes real 50/60 fps possible on any processor. So the next recorder is ours: Rockchip's RV1103 with a Techpoint decoder, running one open-source recorder on every board we make. It taps your camera line in parallel: no added latency, and your video keeps going even if the recorder crashes.</p>
     <div class="table-scroll"><table>
-      <tr><th>Board</th><th>What it is</th><th>Status</th></tr>
-      <tr><td>DIY kit</td><td>Our decoder board (video + microphone) for a Luckfox Pico Pro or Max</td><td>First up</td></tr>
-      <tr><td>open-dvr 20 x 20</td><td>Recorder, decoder, gyro and microphone on one stackable board</td><td>Planned</td></tr>
-      <tr><td>open-dvr whoop</td><td>The same circuit on the smallest board we can make</td><td>Planned</td></tr>
-      <tr><td>Goggle module</td><td>Records your receiver's video, with HDMI out</td><td>Later</td></tr>
+      <tr><th>Stage</th><th>What</th><th>Status</th></tr>
+      <tr><td>1</td><td>The COOAI board hack (release 0.9)</td><td>Done</td></tr>
+      <tr><td>2</td><td><a href="store.html">DIY kit</a>: our decoder board for a Luckfox Pico Pro or Max</td><td>Prototype</td></tr>
+      <tr><td>3</td><td><a href="products.html">open-dvr 20 x 20</a>: recorder, decoder, gyro and microphone on one board</td><td>In development</td></tr>
+      <tr><td>4</td><td>open-dvr whoop, and a goggle module with HDMI out</td><td>Later</td></tr>
     </table></div>
-    <p><b>Where it is now:</b> gyro logs line up in Gyroflow, and the decoder board is designed and ready to order. Follow along in the <a href="https://github.com/luci3D/open-dvr/blob/main/ROADMAP.md">roadmap</a>.</p>
+    <p>Every step is in the <a href="https://github.com/luci3D/open-dvr/blob/main/ROADMAP.md">roadmap</a>.</p>
   </div>
   <figure>
-    <img class="pixel" src="img/dvr-board.png" width="1120" height="840" alt="The open-dvr 20 x 20 board." loading="lazy">
-    <figcaption>The 20 x 20 board. Concept render.</figcaption>
+    <img class="pixel" src="img/kit.png" width="960" height="800" alt="The DIY kit's decoder board: TP9950 video decoder, camera ribbon connector, microphone and a row of labelled wire pads." loading="lazy">
+    <figcaption>The DIY kit's decoder board, drawn from its PCB.</figcaption>
   </figure>
 </div></section>
 

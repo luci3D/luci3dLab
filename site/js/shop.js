@@ -1,7 +1,7 @@
 /* Renders window.PRODUCTS into any element with data-products.
    data-products="all" shows every product; a number shows that many. */
 (function () {
-  const LABEL = { planned: "PLANNED", prototype: "PROTOTYPE", available: "IN STOCK" };
+  const LABEL = { planned: "PLANNED", development: "IN DEVELOPMENT", prototype: "PROTOTYPE", available: "IN STOCK" };
 
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
@@ -14,19 +14,19 @@
 
   function card(p) {
     const media = p.image
-      ? el("img", { src: "img/" + p.image, alt: p.name, loading: "lazy" })
+      ? el("img", { class: "pixel", src: "img/" + p.image, alt: p.name, loading: "lazy" })
       : el("div", { class: "placeholder" }, el("img", { class: "pixel", src: "img/logo-48.png", alt: "" }));
     const buttons = el("div", { class: "btns" });
     if (p.status === "available" && (p.stripe || p.paypal)) {
       if (p.stripe) buttons.append(el("a", { class: "btn", href: p.stripe, rel: "noopener" }, "Buy with card"));
       if (p.paypal) buttons.append(el("a", { class: "btn ghost", href: p.paypal, rel: "noopener" }, "PayPal"));
-    } else if (p.status === "prototype") {
-      buttons.append(el("a", { class: "btn", href: window.NOTIFY_URL || "#" }, "Get notified"));
+    } else if (p.status === "prototype" || p.status === "development") {
+      buttons.append(el("a", { class: "btn", href: window.NOTIFY_URL || "#" }, p.status === "prototype" ? "Get notified" : "Get updates"));
     } else {
       buttons.append(el("span", { class: "btn", "aria-disabled": "true" }, "Coming later"));
     }
     if (p.link) buttons.append(el("a", { class: "btn ghost", href: p.link }, "Details"));
-    const pts = el("ul", { class: "ticks" }, ...(p.points || []).map((t) => el("li", {}, t)));
+    const pts = (p.points || []).length && el("ul", { class: "ticks" }, ...(p.points || []).map((t) => el("li", {}, t)));
     const specs = (p.specs || []).length
       ? el("table", { class: "specs" }, ...p.specs.map(([k, v]) => el("tr", {}, el("th", {}, k), el("td", {}, v))))
       : null;
@@ -37,7 +37,7 @@
       el("h3", {}, p.name + (p.version ? " " + p.version : "")),
       p.price ? el("p", { class: "price" }, p.price) : null,
       el("p", {}, p.summary),
-      p.points ? pts : null,
+      pts || null,
       specs,
       note,
       buttons);

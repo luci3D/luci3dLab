@@ -23,6 +23,7 @@ COPIES = {
     "art/lab/out/lab-v1.png": "lab.png",
     "art/lab/out/line-v1.png": "line.png",
     "art/world/out/stack-v2.png": "stack.png",
+    "art/world/out/kit-v0.2.png": "kit.png",
     "brand/logo/luci3d-snake-1x.png": "snake-1x.png",      # luci3D, the snake, still talks in the game
     "brand/logo/mazemark/maze-i-48-white-transparent.png": "logo-48.png",
     "brand/logo/mazemark/maze-i-32-white-transparent.png": "logo-32.png",

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store · Tracewinder Labs</title>
+<meta name="description" content="The open-dvr DIY kit: our decoder board that turns a Luckfox Pico into an analog FPV recorder. Built and tested in small batches in Canada.">
+<meta property="og:title" content="Store · Tracewinder Labs">
+<meta property="og:description" content="The open-dvr DIY kit: our decoder board that turns a Luckfox Pico into an analog FPV recorder. Built and tested in small batches in Canada.">
+<meta property="og:image" content="img/kit.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=dev">
+</head>
+<body>
+<!-- The company name appears in this header, the footer and each <title>: search for "Tracewinder Labs" to rename. -->
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html"><img class="pixel" src="img/logo-48.png" alt="" width="48" height="48"><span>Tracewinder Labs</span></a>
+  <nav class="nav">
+    <a href="products.html">Products</a>
+    <a href="dvr.html">open-dvr</a>
+    <a href="store.html" aria-current="page">Store</a>
+    <a href="game.html">Game</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/luci3D/open-dvr">GitHub</a>
+  </nav>
+</div></header>
+<main>
+<div class="lab-hero">
+  <img class="pixel" src="img/lab.png" width="1440" height="810" alt="luci3D's lab: server racks built from salvaged boards, cables, goggles and wrecked drones hanging from the ceiling, an octocopter on the wall, a heavy-lift hexacopter on a heap of e-waste, and a workbench with a quad under a ring light.">
+</div>
+
+<section class="block"><div class="wrap">
+  <div class="ref">J1</div>
+  <h1>Store</h1>
+  <p>Built, fixed and tested in our lab before it ships. Small batches from Canada; pay by card (Stripe) or PayPal.</p>
+  <div class="grid store" data-products="all"></div>
+</div></section>
+
+<section class="block"><div class="wrap split">
+  <div>
+    <div class="ref">U2</div>
+    <h2>From the line</h2>
+    <p>Our PCB maker places most of the parts. We solder the video decoder and the microphone by hand, then test every board on a camera and pack each kit ourselves.</p>
+    <p class="muted">Small batches mean the boards you get were checked one by one.</p>
+  </div>
+  <figure>
+    <img class="pixel" src="img/line.png" width="1440" height="810" alt="The Lab's manufacturing bay: an open-frame desktop pick-and-place with its feeders and reels, a reflow oven, two 3D printers, trays of fresh boards, boxes ready to ship, and a heap of e-waste." loading="lazy">
+    <figcaption>The line: where kits get finished, tested and boxed.</figcaption>
+  </figure>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Questions</h2>
+  <h3>When can I get one?</h3>
+  <p>The DIY kit is at the prototype stage. When a batch has been built and tested, it goes on sale here. <a href="products.html#notify">Get updates</a> to hear first.</p>
+  <h3>What else do I need?</h3>
+  <p>A Luckfox Pico Pro or Max, a microSD card and an analog FPV camera. The kit takes video and 5 V from your flight controller, and one 5 V feed powers both boards.</p>
+  <h3>Is the software open?</h3>
+  <p>Yes. The recorder is open source (GPL-3.0) and on <a href="https://github.com/luci3D/open-dvr">GitHub</a>. More answers in the <a href="faq.html">FAQ</a>.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><span class="silk">Tracewinder Labs</span><br>Analog FPV hardware, from Canada.</div>
+  <div><a href="https://github.com/luci3D/open-dvr">open-dvr on GitHub</a><br>Software under GPL-3.0</div>
+  <!-- TODO: add the YouTube channel link here once it's set -->
+</div></footer>
+<script src="js/products.js?v=dev"></script>
+<script src="js/shop.js?v=dev"></script>
+</body>
+</html>

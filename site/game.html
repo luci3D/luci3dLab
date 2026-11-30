@@ -17,14 +17,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=dev">
 </head>
-<body>
+<body class="game-page">
 <!-- The company name appears in this header, the footer and each <title>: search for "Tracewinder Labs" to rename. -->
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html"><img class="pixel" src="img/logo-48.png" alt="" width="48" height="48"><span>Tracewinder Labs</span></a>
   <nav class="nav">
+    <a href="products.html">Products</a>
     <a href="dvr.html">open-dvr</a>
-    <a href="shop.html">The Lab</a>
+    <a href="store.html">Store</a>
     <a href="game.html" aria-current="page">Game</a>
+    <a href="faq.html">FAQ</a>
     <a href="https://github.com/luci3D/open-dvr">GitHub</a>
   </nav>
 </div></header>
@@ -32,10 +34,10 @@
 <section class="block"><div class="wrap">
   <div class="ref">TP1</div>
   <h1>Zine mazes</h1>
-  <p>Before the snake was a logo, it lived in a hand-drawn zine of maze puzzles. Solving a maze and routing a trace turn out to be the same job.</p>
+  <p>luci3D the snake started out in a hand-drawn zine of maze puzzles. Solving a maze and routing a trace turn out to be the same job.</p>
   <div class="game">
     <div>
-      <canvas id="maze" width="691" height="907" tabindex="0" aria-label="Maze. Use the arrow keys or WASD to route your trace."></canvas>
+      <canvas id="maze" width="691" height="907" tabindex="0" aria-label="Maze. Use the arrow keys or WASD, or drag on the maze, to route your trace."></canvas>
       <div class="hud"><span>Time <b id="t">0.0 s</b></span><span>Trace <b id="len">0 px</b></span></div>
       <div class="win" id="win" aria-live="polite"></div>
     </div>
@@ -43,7 +45,7 @@
       <div class="maze-pick">
         <button data-maze="1">Maze 1</button><button data-maze="2">Maze 2</button><button data-maze="3">Maze 3</button><button data-maze="4">Maze 4</button><button data-maze="5">Maze 5</button>
       </div>
-      <div class="say"><img class="pixel" src="img/snake-1x.png" alt="luci3D"><p><b>luci3D:</b> Start at the filled arrow and route your trace to the pink square by the hollow one. Arrow keys or WASD (click the maze first). On a phone, use the pad.</p></div>
+      <div class="say"><img class="pixel" src="img/snake-1x.png" alt="luci3D"><p><b>luci3D:</b> Start at the filled arrow and route your trace to the pink square by the hollow one. Arrow keys or WASD (click the maze first). On a phone, drag your finger on the maze the way you want to go, or use the pad.</p></div>
       <div class="dpad" aria-label="Direction pad">
         <button class="up" data-dir="up" aria-label="Up">&#9650;</button>
         <button class="left" data-dir="left" aria-label="Left">&#9664;</button>
