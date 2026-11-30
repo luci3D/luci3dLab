@@ -59,7 +59,7 @@ Each step needs the one before it.
 - [x] **Rename to Tracewinder Labs** (Claude): site header, footer, page titles, READMEs, the DVR board's silkscreen in the art. luci3D stays as the snake's name in the lore and your pilot handle
 - [x] **New logo**: the maze chip (outline version, maze I), one colour, drawn at 48/32/24/16 px in `brand/logo/mazemark/` (transparent PNGs there for board silkscreen). On the site header and favicons. Earlier ideas kept in `brand/logo/proposals/`, `sketches/`, `mazechip/`
 - [x] Mark on the DVR concept board (clean scene) and on the real decoder board's back silkscreen (open-dvr repo)
-- [ ] Put the mark on the boxes in the Line scene (Claude)
+- [x] Mark on the shipping boxes in the Line scene
 - [ ] Decoder board: export the JLC Gerbers again in KiCad before ordering (the logo changed) (You)
 - [ ] Social-preview image with a full web address, so links shared on Discord, Reddit and so on show a picture (Claude, after the domain)
 - [ ] A 404 page in the site's style (Claude)

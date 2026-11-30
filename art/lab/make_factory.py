@@ -5,7 +5,7 @@ An open-frame desktop pick-and-place (drawn after the LumenPnP: black extrusion
 frame, gantry, two-nozzle head, up and down cameras with ring lights, a feeder
 rail with reels) runs next to a reflow oven, two 3D printers work on the side
 bench, and the packing station holds trays of fresh boards and boxes ready to
-ship with a small luci3D snake on each. In the corner, a heap of e-waste:
+ship with the Tracewinder Labs maze-chip mark on each. In the corner, a heap of e-waste:
 computer parts, wrecked FPV drones, a crashed delivery drone, robot parts.
 
 The room is drawn in one-point perspective from a camera above head height, and
@@ -334,19 +334,17 @@ for _, fn in sorted(PRIMS, key=lambda t: -t[0]):
 PRIMS.clear()
 
 # ================================================================= packing station (front left)
-LOGO = (ROOT / "brand" / "tools" / "make_logo.py").read_text().split('GRID = """')[1].split('"""')[0]
-LOGO_ROWS = LOGO.strip("\n").splitlines()
+MARKS = {size: Image.open(ROOT / "brand" / "logo" / "mazemark" / f"maze-i-{size}-black-transparent.png").convert("RGBA")
+         for size in (24, 16)}                                        # the maze-chip mark, drawn natively at each size
 
 
-def logo(x, y, c, step):
-    for yy in range(0, len(LOGO_ROWS), step):
-        for xx in range(0, len(LOGO_ROWS[0]), step):
-            cell = [LOGO_ROWS[j][i] for j in range(yy, min(yy + step, len(LOGO_ROWS)))
-                    for i in range(xx, min(xx + step, len(LOGO_ROWS[0])))]
-            if "#" in cell:
-                px(x + xx // step, y + yy // step, c)
-            elif "r" in cell:
-                px(x + xx // step, y + yy // step, LOGO_RED)
+def logo(x, y, c, size):
+    im = MARKS[size]
+    a = im.load()
+    for yy in range(im.height):
+        for xx in range(im.width):
+            if a[xx, yy][3] > 128:
+                px(x + xx, y + yy, c)
 
 
 def pcb(x, y, w, h, green=False, leds=True):
@@ -376,10 +374,9 @@ def ship_box(xa, xb, yb, h, t=0.05, label=True):
     yt = box2(xa, xb, yb, h, t, FR4_EDGE, FR4_SHADE, COPPER_SHADOW)
     mx = (xa + xb) / 2
     poly([(mx - 2, yt), (mx + 2, yt), tv(mx + 2, yt, t), tv(mx - 2, yt, t)], COPPER)      # tape
-    for step in (2, 3, 4):                                                  # the snake, small, and always on the box
-        lw, lh = -(-len(LOGO_ROWS[0]) // step), -(-len(LOGO_ROWS) // step)
-        if lw <= (xb - xa) * 0.42 and lh <= h - 6:
-            logo(xa + 4, yt + (h - lh) // 2, IC_BLACK, step)
+    for size in (24, 16):                                                   # the mark, printed in black, as big as fits
+        if size <= (xb - xa) * 0.45 and size <= h - 6:
+            logo(xa + 4, yt + (h - size) // 2, IC_BLACK, size)
             break
     if label and h >= 20:
         lw = (xb - xa) * 0.34
