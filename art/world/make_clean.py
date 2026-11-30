@@ -147,7 +147,7 @@ c.text_c("FC", *E(464, 128), SILKSCREEN_WHITE, 2)
 # battery pads, capacitor, tidy leads (west)
 for py, lab in [(150, "+"), (222, "-")]:
     c.pad(*E(2, py), 52, 46)
-    c.solder(*E(28, py + 23), 14)
+    c.joint(*E(28, py + 23), 28, 25, 12)
 c.text("+", *E(60, 160), SILKSCREEN_WHITE, 3)
 c.text("-", *E(60, 236), SILKSCREEN_WHITE, 3)
 c.text_c("4IN1 ESC  3-6S", *E(330, 268), SILKSCREEN_WHITE, 2)
@@ -173,7 +173,7 @@ for grp in range(2):
                     (px + (bx - px) * 0.7, edge + s_ * 150, c.FLOOR + 8), (bx, edge + s_ * 210, c.FLOOR + 6),
                     (bx + dx * 400, edge + s_ * 700, c.FLOOR + 6)]
             c.wire([(px, py, 6)] + spline(ctrl[1:]), 10, BLACKW)
-            c.solder(px, py, 9)
+            c.joint(px, py, 24, 20, 9)
         sleeve = spline([(gx, edge + s_ * 222 + 3, c.FLOOR + 9), (gx + dx * 120, edge + s_ * 360, c.FLOOR + 9),
                          (gx + dx * 404, edge + s_ * 705, c.FLOOR + 9)], 8)
         c.wire(sleeve, 40, IC_BLACK)
@@ -239,9 +239,9 @@ c.text("REC", *D(200, 262), SILKSCREEN_WHITE, 2)
 
 for i in range(4):
     c.chip(*D(124 + 18 * i, 94), 12, 8, IC_DARK if i % 2 else COPPER_SHADOW, 3)
-c.logo(*D(84, 14), 1)
-c.text("OPEN-DVR", *D(118, 18), SILKSCREEN_WHITE, 3)
-c.text("TRACEWINDER", *D(118, 40), SILKSCREEN_WHITE, 2)
+c.mark(*D(80, 12), 1, 32)
+c.text("OPEN-DVR", *D(120, 18), SILKSCREEN_WHITE, 3)
+c.text("TRACEWINDER", *D(120, 40), SILKSCREEN_WHITE, 2)
 
 # ================================================================= the bridges
 # FC <-> ESC: 8 wires, one red (VBAT), seven black
@@ -271,7 +271,7 @@ for k, (py, col) in enumerate([(200, BLACKW), (222, LOGO_RED), (244, BLACKW)]):
         u = t / 16
         pts.append((x0 + (x1 - x0) * u, y0 + (y1 - y0) * (3 * u * u - 2 * u ** 3), 6 - 30 * math.sin(math.pi * u)))
     c.wire(pts, 9, col)
-    c.solder(x0, y0, 7)
+    c.joint(x0, y0, 10, 10, 7, square=False)
     if k == 0:
         c.wire([(x, y - 1, z + 4) for x, y, z in pts[6:9]], 3, GLOW_TEAL)
 

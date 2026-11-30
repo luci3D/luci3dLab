@@ -41,7 +41,7 @@ SHADE = {
     GLOW_TEAL: SIGNAL_TEAL, GRAFFITI_PURPLE: DUSK_PURPLE, SMOKE_VIOLET: DUSK_PURPLE, DUSK_PURPLE: IC_DARK,
     LOGO_RED: BURN_RED, BURN_RED: IC_BLACK, OXIDE_RED: BURN_RED, WIRE_YELLOW: ENIG_GOLD,
     WIRE_BLUE: WIRE_BLUE_DEEP, WIRE_BLUE_DEEP: VOID, SIGNAL_PINK: GRAFFITI_PURPLE, SKIN: SKIN_SHADE,
-    SKIN_SHADE: COPPER_SHADOW,
+    SKIN_SHADE: COPPER_SHADOW, SOLDER: SOLDER_SHADE, SOLDER_SHADE: IC_GREY,
 }
 WIRE_SHINE = {IC_DARK: IC_GREY, LOGO_RED: SIGNAL_PINK}       # a thin lit line along some wires
 _SHADE_PACKED = {(c[0] << 16) | (c[1] << 8) | c[2]: s for c, s in SHADE.items()}
@@ -135,6 +135,36 @@ def radial_shadow(o, proj, light):
     x0, x1, cy, r = o["x0"], o["x1"], o["cy"], o["r"]
     ox, oy = light[0] * 2 * r, light[1] * 2 * r
     return [proj(x0, cy - r, 0), proj(x1, cy - r, 0), proj(x1 + ox, cy + r + oy, 0), proj(x0 + ox, cy + r + oy, 0)]
+
+
+def joint_outline(o, scale=1.0, dx=0.0, dy=0.0, n=24):
+    """A solder joint's footprint: a rounded square (square pads) or an ellipse, scaled about its centre."""
+    e = 4.0 if o.get("square", True) else 2.0
+    pts = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        c, s = math.cos(t), math.sin(t)
+        pts.append((o["x"] + dx + o["rx"] * scale * math.copysign(abs(c) ** (2 / e), c),
+                    o["y"] + dy + o["ry"] * scale * math.copysign(abs(s) ** (2 / e), s)))
+    return pts
+
+
+def draw_joint(o, proj, poly, light=(0.55, 0.8)):
+    """A shiny solder joint: a low silver dome that covers its pad and the end of its wire.
+    Built from stacked footprints, each smaller, higher and nudged toward the light (north-west),
+    so the dark rim shows on the shadow side and a white glint sits near the top."""
+    h, m = o["h"], min(o["rx"], o["ry"])
+    for phi, col in ((0, IC_GREY), (22, SOLDER_SHADE), (50, SOLDER), (80, SILKSCREEN_WHITE)):
+        a = math.radians(phi)
+        sc = math.cos(a) if phi < 80 else 0.2
+        nudge = (1 - math.cos(a)) * m * 0.9 + (m * 0.1 if phi >= 80 else 0)
+        z = h * math.sin(a)
+        pts = joint_outline(o, sc, -light[0] * nudge, -light[1] * nudge)
+        poly([proj(x, y, z) for x, y in pts], col)
+
+
+def joint_shadow(o, proj, light=(0.55, 0.8)):
+    return [proj(x, y, 0) for x, y in joint_outline(o, 1.0, light[0] * o["h"] * 0.6, light[1] * o["h"] * 0.6)]
 
 
 def rounded_outline(x, y, w, h, r, n=6, notches=()):
@@ -384,6 +414,11 @@ class City:
         self.fill(self.disc_m(x, y, r), SILKSCREEN_SHADE)
         self.fill(self.disc_m(x - r * 0.25, y - r * 0.3, r * 0.6), SILKSCREEN_WHITE)
 
+    def joint(self, x, y, rx, ry=None, h=None, square=True):
+        """A shiny 3D solder joint centred on (x, y), covering a pad of about 2rx x 2ry (see draw_joint)."""
+        ry = rx if ry is None else ry
+        self.objs.append(dict(kind="joint", x=x, y=y, rx=rx, ry=ry, h=h or max(7.0, 0.45 * min(rx, ry)), square=square))
+
     def pad(self, x, y, w, d):
         self.rect(x, y, w, d, ENIG_GOLD)
         self.rect(x, y, w, 3, GOLD_HIGHLIGHT)
@@ -422,6 +457,15 @@ class City:
                 px = x + 12 + (w - 24) * i / max(pins - 1, 1)
                 self.rect(px - 3, y + d / 2 - 4, 6, 8, IC_DARK)
         return z
+
+    def mark(self, x, y, scale=1, size=32, color=SILKSCREEN_WHITE):
+        """The Tracewinder Labs maze-chip mark (maze I), from its pixel drawing."""
+        im = Image.open(ROOT / "brand" / "logo" / "mazemark" / f"maze-i-{size}-white-transparent.png").convert("RGBA")
+        px = im.load()
+        for yy in range(im.height):
+            for xx in range(im.width):
+                if px[xx, yy][3] > 128:
+                    self.rect(x + xx * scale, y + yy * scale, scale, scale, color)
 
     def logo(self, x, y, scale=2, color=SILKSCREEN_WHITE):
         grid = (ROOT / "brand" / "tools" / "make_logo.py").read_text().split('GRID = """')[1].split('"""')[0]
@@ -679,6 +723,7 @@ class City:
                    proj(o["cx"] + o["r"] + light[0] * 60, o["y1"] + 40, 0), proj(o["cx"] - o["r"], o["y1"], 0)]
                   for o in self.objs if o["kind"] == "hcyl"]
         cyl_sh += [radial_shadow(o, proj, light) for o in self.objs if o["kind"] == "radial"]
+        cyl_sh += [joint_shadow(o, proj, light) for o in self.objs if o["kind"] == "joint"]
         shade_screen(screen_mask([footprint_shadow(o) for o in ground] + cyl_sh) & board_screen)
         items = [(o["y"] + o["d"], 0, lambda o=o: draw_box(o)) for o in ground]
         items += [(o["y1"], 0, lambda o=o: draw_hcyl(o)) for o in self.objs if o["kind"] == "hcyl"]
@@ -687,6 +732,8 @@ class City:
         items += [(max(p[1] for p in r[0]) + r[4], 1, lambda r=r: draw_run(*r[:3])) for r in runs if not r[3]]
         for _, _, fn in sorted(items, key=lambda t: (t[0], t[1])):
             fn()
+        for o in sorted([o for o in self.objs if o["kind"] == "joint"], key=lambda o: o["y"]):
+            draw_joint(o, proj, poly, light)          # over the wire ends they hold
         if raised:
             shade_screen(screen_mask([footprint_shadow(o) for o in raised if not o["flat"] or o["w"] > 10]))
             for o in sorted(raised, key=lambda o: o["y"] + o["d"]):

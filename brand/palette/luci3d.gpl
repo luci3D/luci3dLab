@@ -44,3 +44,5 @@ Columns: 4
  50  50  60	black trace highlight
 141  94  66	skin deep
 104  66  48	skin deep shade
+200 204 212	solder
+122 126 138	solder shade

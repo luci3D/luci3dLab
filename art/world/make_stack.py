@@ -31,7 +31,7 @@ import palette  # noqa: E402
 from font3x5 import text_pixels, text_width  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from citykit import draw_radial, radial_shadow, spline  # noqa: E402
+from citykit import draw_joint, draw_radial, joint_shadow, radial_shadow, spline  # noqa: E402
 
 P = palette.load()
 for _k in list(P):
@@ -334,13 +334,14 @@ def chip0603(x, y, vertical=False, body=COPPER_SHADOW):
     rect(x, y, w, 2, SILKSCREEN_WHITE)
 
 
-def solder_blob(x, y, r=7, flux=True):
+def solder_blob(x, y, r=7, flux=True, cover=None):
+    """Old flux baked round the joint (flat, in the plan), then a shiny 3D solder joint on top.
+    cover = (cx, cy, rx, ry) makes the joint cover a whole pad; otherwise it is r wide at (x, y)."""
     if flux:
         blob(x + 2, y + 3, r * 2.0, COPPER_SHADOW)
         blob(x + 1, y + 1, r * 1.55, FLUX)
-    shade(disc_m(x + 2, y + 3, r))
-    fill(disc_m(x, y, r), SILKSCREEN_SHADE)
-    fill(disc_m(x - r * 0.25, y - r * 0.3, r * 0.6), SILKSCREEN_WHITE)
+    cx, cy, rx, ry = cover or (x, y, r, r)
+    OBJS.append(dict(kind="joint", x=cx, y=cy, rx=rx, ry=ry, h=max(5.0, 0.45 * min(rx, ry)), square=cover is not None))
 
 
 def hole(cx, cy, r_hole=15, r_ring=28, r_grom=42):
@@ -494,11 +495,11 @@ for name, x in PADS:  # edge pads
     text(name, px_ - text_width(name, 2) // 2, py_ - 32, SILKSCREEN_WHITE, wear=0.12)
 for k, (name, x, c) in enumerate([("5V", 120, LOGO_RED), ("GND", 168, IC_DARK), ("CAM", 216, WIRE_YELLOW)]):
     px_, py_ = F(x, 524)
-    solder_blob(px_, py_, 9)
+    solder_blob(px_, py_, 9, cover=(px_, py_ - 1, 17, 14))
     edge = FY + FS
     wire3d([(px_, py_, 6), (px_, edge - 4, 6), (px_ + 6 + k * 4, edge + 30, -20), (px_ + 20 + k * 10, edge + 90, -90),
             (px_ + 40 + k * 16, edge + 170, FLOOR + 5), (px_ + 60 + k * 20, edge + 400, FLOOR + 5)], 9, c)
-solder_blob(*F(264, 524), 8)
+solder_blob(*F(264, 524), 8, cover=(F(264, 524)[0], F(264, 524)[1] - 1, 17, 14))
 
 scorch(*F(250, 44), 20)  # burnt part, magic smoke
 box(*F(240, 36), 22, 16, 5, IC_DARK, IC_BLACK)
@@ -593,7 +594,7 @@ for (py_, c, lab_) in [(206, LOGO_RED, "+"), (300, IC_DARK, "-")]:  # battery pa
     px_, pyy = E(590, py_)
     rect(px_, pyy, 50, 70, ENIG_GOLD)
     rect(px_, pyy, 50, 4, GOLD_HIGHLIGHT)
-    solder_blob(px_ + 18, pyy + 35, 16)
+    solder_blob(px_ + 18, pyy + 35, 16, cover=(px_ + 25, pyy + 35, 26, 36))
     text(lab_, px_ - 22, pyy + 26, SILKSCREEN_WHITE, 4)
     yy = pyy + 35
     off = -14 if c == LOGO_RED else 14                 # the two leads come together under the cap
@@ -607,7 +608,7 @@ for gi, (gx0, top, num) in enumerate([(130, True, "4"), (380, True, "2"), (130, 
         rect(px_, py_, 40, 40, ENIG_GOLD)
         rect(px_, py_, 40, 4, GOLD_HIGHLIGHT)
         cx_, cy_ = px_ + 20, py_ + 20
-        solder_blob(cx_, cy_, 11)
+        solder_blob(cx_, cy_, 11, cover=(cx_, cy_, 21, 21))
         if (gi, k) == (1, 2):
             blob(cx_ + 14, cy_ + 16, 12, SIGNAL_TEAL_DEEP)
             blob(cx_ + 12, cy_ + 14, 6, SIGNAL_TEAL)
@@ -977,7 +978,8 @@ raised = [o for o in OBJS if o["kind"] == "box" and o["z0"] > 4]
 sh = screen_mask([footprint_shadow(o) for o in ground] +
                  [[proj(o["cx"] - o["r"] + LIGHT[0] * 0, o["y0"], 0), proj(o["cx"] + o["r"] + LIGHT[0] * 60, o["y0"] + 30, 0),
                    proj(o["cx"] + o["r"] + LIGHT[0] * 60, o["y1"] + 40, 0), proj(o["cx"] - o["r"], o["y1"], 0)]
-                  for o in OBJS if o["kind"] == "hcyl"] + [radial_shadow(o, proj, LIGHT) for o in OBJS if o["kind"] == "radial"])
+                  for o in OBJS if o["kind"] == "hcyl"] + [radial_shadow(o, proj, LIGHT) for o in OBJS if o["kind"] == "radial"]
+                 + [joint_shadow(o, proj, LIGHT) for o in OBJS if o["kind"] == "joint"])
 shade_screen(sh & BOARD_SCREEN)
 
 items = []
@@ -996,6 +998,8 @@ for r in [r for r in runs if not r[3]]:
     items.append((max(p[1] for p in r[0]) + r[4], 1, lambda r=r: draw_wire_run(*r[:3])))
 for _, _, fn in sorted(items, key=lambda t: (t[0], t[1])):
     fn()
+for o in sorted([o for o in OBJS if o["kind"] == "joint"], key=lambda o: o["y"]):
+    draw_joint(o, proj, poly, LIGHT)                   # shiny joints over the wire ends they hold
 
 # rooftop level: shadows on the roofs, then the rooftop parts
 shade_screen(screen_mask([footprint_shadow(o) for o in raised if not o["flat"] or o["w"] > 10]))
