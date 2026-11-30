@@ -15,7 +15,7 @@
   function card(p) {
     const media = p.image
       ? el("img", { src: "img/" + p.image, alt: p.name, loading: "lazy" })
-      : el("div", { class: "placeholder" }, el("img", { class: "pixel", src: "img/logo-1x.png", alt: "" }));
+      : el("div", { class: "placeholder" }, el("img", { class: "pixel", src: "img/logo-48.png", alt: "" }));
     const buttons = el("div", { class: "btns" });
     if (p.status === "available" && (p.stripe || p.paypal)) {
       if (p.stripe) buttons.append(el("a", { class: "btn", href: p.stripe, rel: "noopener" }, "Buy with card"));

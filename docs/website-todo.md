@@ -56,10 +56,11 @@ Each step needs the one before it.
 - [ ] YouTube channel link in the footer (You send it, Claude adds it)
 - [ ] Read all the page text and change anything that doesn't sound like you (You)
 - [x] **Rename to Tracewinder Labs** (Claude): site header, footer, page titles, READMEs, the DVR board's silkscreen in the art. luci3D stays as the snake's name in the lore and your pilot handle
-- [ ] **New logo** (Claude drafts, You choose): two first proposals in `brand/logo/proposals/` (A: trace ouroboros, B: coil ouroboros); snake-free sketches in `brand/logo/sketches/` (set 1: traces and FPV gear; set 2: mazes, runes, artifacts); versions of the maze chip (sketch 9) in `brand/logo/mazechip/`; **front-runner: C outline**, one-colour at 48/32/24/16 px with 4 maze options in `brand/logo/mazemark/`. Then the chosen mark goes on the site header, favicon and art
+- [x] **New logo**: the maze chip (outline version, maze I), one colour, drawn at 48/32/24/16 px in `brand/logo/mazemark/` (transparent PNGs there for board silkscreen). On the site header and favicons. Earlier ideas kept in `brand/logo/proposals/`, `sketches/`, `mazechip/`
+- [ ] Put the mark on the art: the DVR board silkscreen in the clean scene, the boxes in the Line scene (Claude)
 - [ ] Social-preview image with a full web address, so links shared on Discord, Reddit and so on show a picture (Claude, after the domain)
 - [ ] A 404 page in the site's style (Claude)
-- [ ] Phone home-screen icon (Claude)
+- [x] Phone home-screen icon
 - [ ] Visitor stats, optional: a privacy-friendly option such as Cloudflare Web Analytics (You decide)
 - [ ] Update the publish workflow's GitHub Actions to newer versions (the Node.js 20 warning) (Claude)
 - [ ] Keep or remove the font test page (You decide)
