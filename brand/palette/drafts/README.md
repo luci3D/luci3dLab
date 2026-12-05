@@ -1,6 +1,6 @@
 # Palette drafts
 
-Candidates for a richer, foggier palette, pulled from reference screenshots (dark PCB world, glowing fog, bright green / purple / orange details). `luci3d.gpl` is unchanged until one is picked.
+Candidates for a richer, foggier palette, pulled from reference screenshots (dark PCB world, glowing fog, bright green / purple / orange details). **Fogbound was picked and is now `luci3d.gpl`.** These files are kept for reference; edit `luci3d.gpl` directly from now on.
 
 | Draft | Fog | Notes |
 |---|---|---|

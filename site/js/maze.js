@@ -11,8 +11,8 @@
     5: { src: "img/maze-05.png", start: [321, 21], exit: [668, 442] },
   };
   const C = {
-    bg: [20, 20, 25], wall: [224, 168, 74], wallLo: [101, 67, 37],
-    trail: "#8ce0c4", trailDeep: "#2b7780", head: "#f2f1ee", tongue: "#e83a3a", exit: "#ec488c",
+    bg: [15, 24, 28], wall: [255, 178, 58], wallLo: [106, 44, 18],
+    trail: "#4ef2c4", trailDeep: "#0a6f6a", head: "#e4f7ec", tongue: "#e8344a", exit: "#ff3f8e",
   };
   const R = 4;           // player half-size in maze pixels
   const SPEED = 2.2;     // maze pixels per frame
