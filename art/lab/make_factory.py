@@ -11,6 +11,7 @@ computer parts, wrecked FPV drones, a crashed delivery drone, robot parts.
 The room is drawn in one-point perspective from a camera above head height, and
 the machines are real 3D blocks (turned to show their sides), projected with
 the same camera. 480 x 270, scaled up with hard pixels, palette colours only.
+Teal fog hangs at the back of the bay (brand/tools/fog.py); the machines stay clear.
 No brand names or logos other than ours.
 
     python3 art/lab/make_factory.py   -> art/lab/out/line-v1.png (1440 x 810), line-v1-1x.png
@@ -20,10 +21,12 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "brand" / "tools"))
+import fog as fogfx  # noqa: E402
 import palette  # noqa: E402
 from font3x5 import text_pixels  # noqa: E402
 
@@ -211,6 +214,11 @@ R(302, 40, 372, 76, SIGNAL_TEAL_DEEP)
 text("LINE 01", 305, 43, GLOW_TEAL)
 for i, hgt in enumerate((14, 20, 11, 24, 18, 22)):
     R(306 + i * 10, 72 - hgt, 312 + i * 10, 72, GLOW_TEAL if i != 2 else SIGNAL_PINK)
+
+# fog: the back of the bay (everything painted so far) hazes over; the machines in front stay clear
+_a = np.array(im)
+fogfx.apply(_a, fogfx.room_amount((H, W), VP, BW, 0.0, 0.36, gamma=1.6, banks=0.12, seed=8))
+im.paste(Image.fromarray(_a))
 
 # ceiling: a few runs, three shop lamps
 for i in range(6):

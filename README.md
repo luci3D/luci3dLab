@@ -14,7 +14,8 @@ Brand, website, shop and game for **Tracewinder Labs**. luci3D is the founder's 
 
 - **Flat shapes, no outlines.** Shading is one or two darker tones of the same colour; every shadow uses the next darker palette colour (the `SHADE` table in `art/world/make_stack.py`). Inspired by Hyper Light Drifter's look; all designs are our own.
 - **Boards are black solder mask with white silkscreen.**
-- **Palette: Fogbound.** A dark, foggy PCB world: teal-black boards in teal fog, lit by small, bright neon green, ultraviolet and ember-orange details. 54 colours in ramps that run dark to light; shadows lean blue/violet, highlights lean yellow/mint. The fog ramp (`fog deep` → `mist`) is in the palette but the art scripts don't draw fog yet. Earlier candidates are in `brand/palette/drafts/`.
+- **Palette: Fogbound.** A dark, foggy PCB world: teal-black boards in teal fog, lit by small, bright neon green, ultraviolet and ember-orange details. 54 colours in ramps that run dark to light; shadows lean blue/violet, highlights lean yellow/mint. The fog ramp (`fog deep` → `mist`) is in the palette. Earlier candidates are in `brand/palette/drafts/`.
+- **Fog.** `brand/tools/fog.py` fogs scenes with palette colours only: each colour has a fixed fogged version per level (like the `SHADE` table), stepped with ordered dithering. The board cities sink everything below the boards into teal fog by camera distance, with drifting banks; the boards stay crisp. The Lab and the Line haze over at the back of the room. Glowing colours (LEDs, neon) cut through. Product close-ups (the kit, the DVR) and the sprites have no fog. `python3 brand/tools/fog.py out.png` draws the fog table.
 - **Two views:**
   - *City view*: a whole board city in perspective (`art/world/`). No characters: at this scale a person would be a dot.
   - *Street view* (the game): top-down 3/4, a human is about 32 px tall, screen 480×270 (×4 = 1920×1080).

@@ -8,6 +8,9 @@ in world pixels), and calls render(). The kit works in two passes:
   2. View: a perspective camera looks down from the south. The plan is projected
      onto the board plane, parts are extruded into blocks, wires hang in 3D, the
      boards are slabs with FR4 edges, and the carbon frame is the floor below.
+  3. Fog (brand/tools/fog.py): everything below the boards sinks into teal fog
+     by its distance from the camera, with drifting banks. The boards stay
+     crisp. Fog only swaps palette colours for palette colours.
 
 Flat shapes, no outlines, light from the north-west. Every shadow is the next
 darker palette colour (SHADE), so the result only uses brand palette colours.
@@ -22,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "brand" / "tools"))
+import fog as fogfx  # noqa: E402
 import palette  # noqa: E402
 from font3x5 import text_pixels, text_width  # noqa: E402
 
@@ -204,6 +208,7 @@ class City:
         self.HS = height_scale
         self.FLOOR = floor
         self.rng = random.Random(seed)
+        self.seed = seed
         self.a = np.zeros((h, w, 3), np.uint8)
         self.a[:] = VOID
         self.objs = []
@@ -476,7 +481,9 @@ class City:
 
     # ================================================================ pass 2: the view
     def render(self, out_size=(1600, 900), target=None, pitch=52, dist=1500.0, focal=1500.0, screen_cy=0.5,
-               light=(0.55, 0.8), fog=True, plan_scale=2):
+               light=(0.55, 0.8), fog=True, plan_scale=2, fog_floor=(0.1, 0.72), fog_banks=0.2):
+        """fog: draw the fog at all. fog_floor: fog amount (0..1) on the floor, nearest and farthest.
+        fog_banks: strength of the drifting fog banks."""
         W, H = self.W, self.H
         OW, OH = out_size
         TH = math.radians(pitch)
@@ -545,12 +552,6 @@ class City:
         flo[:] = VOID
         flo[stripe] = VOID_MID
         scr.paste(warp(Image.fromarray(flo), 1, off, (-off[0], -off[1], fw - off[0], fh - off[1]), FLOOR))
-        if fog:
-            m = np.zeros((OH, OW), bool)
-            m[: int(OH * 0.24)] = True
-            shade_screen(m)
-            m[int(OH * 0.11):] = False
-            shade_screen(m)
 
         # --- shadows on the floor
         polys = [[proj(x + light[0] * -FLOOR, y + light[1] * -FLOOR, FLOOR) for x, y in o] for o, t in self.boards]
@@ -615,6 +616,13 @@ class City:
             runs.append((cur, o["w"], o["c"], bool(state), o.get("kb", 0)))
         for r in sorted([r for r in runs if r[3]], key=lambda r: -depth(*r[0][0])):
             draw_run(*r[:3])
+
+        # --- fog: everything so far is below the boards, so it sinks into the fog by distance
+        if fog:
+            arr = np.array(scr)
+            fdep = fogfx.plane_depth((OH, OW), cam, RV, UV, FV, focal, (SCX, SCY), FLOOR)
+            fogfx.apply(arr, fogfx.depth_amount(fdep, *fog_floor, gamma=1.3, banks=fog_banks, seed=self.seed, cell=180))
+            scr.paste(Image.fromarray(arr))
 
         # --- board slabs, then the plan on top
         for outline, t in self.boards:
