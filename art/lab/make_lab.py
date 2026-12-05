@@ -9,6 +9,7 @@ heap of e-waste, and a workbench waits under a ring light.
 
 One-point perspective, drawn at the street-view resolution (480 x 270) and
 scaled up with hard pixels. Flat shapes, no outlines, palette colours only.
+Teal fog hangs at the back of the room (brand/tools/fog.py); the front stays clear.
 Inspired by the cyberpunk back-alley clinic look; all designs are our own.
 
     python3 art/lab/make_lab.py   -> art/lab/out/lab-v1.png (1440 x 810), lab-v1-1x.png
@@ -18,10 +19,12 @@ import random
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "brand" / "tools"))
+import fog as fogfx  # noqa: E402
 import palette  # noqa: E402
 from font3x5 import text_pixels, text_width  # noqa: E402
 
@@ -325,6 +328,11 @@ for i in range(70):
         pack(x, y, rng.randrange(5, 8), 3, rng.choice(list(SHADE_DARK)))
     else:
         ell(x, y, 1.5, 1, SILKSCREEN_SHADE)
+
+# fog: the back of the room (everything painted so far) hazes over; what follows is nearer and stays clear
+_a = np.array(im)
+fogfx.apply(_a, fogfx.room_amount((H, W), VP, BW, 0.0, 0.5, gamma=1.6, banks=0.1, seed=5))
+im.paste(Image.fromarray(_a))
 
 # shelves on the left wall, loaded with junk and a big octocopter
 for ys in (150,):

@@ -9,6 +9,9 @@ Two passes:
   2. View: a perspective camera looks down from the south. The plan is projected
      onto the board plane, parts are extruded into blocks, wires sag in 3D, the
      boards are slabs with FR4 edges, and the carbon frame is the floor far below.
+  3. Fog (brand/tools/fog.py): everything below the boards sinks into teal fog by
+     its distance from the camera, with drifting banks. The boards stay crisp.
+     Fog only swaps palette colours for palette colours.
 
 Flat shapes, no outlines, light from the north-west, every shadow is the next
 darker palette colour. Only colours from brand/palette/luci3d.gpl.
@@ -27,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "brand" / "tools"))
+import fog as fogfx  # noqa: E402
 import palette  # noqa: E402
 from font3x5 import text_pixels, text_width  # noqa: E402
 
@@ -777,12 +781,6 @@ flo[stripe] = VOID_MID
 floor_img = Image.fromarray(flo)
 fimg, _ = warp(floor_img, 1, FL_OFF, (-FL_OFF[0], -FL_OFF[1], FL_W - FL_OFF[0], FL_H - FL_OFF[1]), FLOOR)
 scr.paste(fimg)
-# depth fog: the far frame falls away in flat bands
-fog = np.zeros((OH, OW), bool)
-fog[: int(OH * 0.24)] = True
-shade_screen(fog)
-fog[int(OH * 0.11):] = False
-shade_screen(fog)
 
 
 def board_outline(x, y, s, r=RADIUS, n=6):
@@ -854,6 +852,12 @@ for o in OBJS:
     runs.append((cur, o["w"], o["c"], bool(cur_behind), o.get("kb", 0)))
 for r in sorted([r for r in runs if r[3]], key=lambda r: -depth(*r[0][0])):
     draw_wire_run(*r[:3])
+
+# --- fog: everything so far is below the boards, so it sinks into the fog by distance
+_arr = np.array(scr)
+fogfx.apply(_arr, fogfx.depth_amount(fogfx.plane_depth((OH, OW), CAM, RV, UV, FV, FOC, (SCX, SCY), FLOOR),
+                                     0.1, 0.72, gamma=1.3, banks=0.2, seed=7, cell=180))
+scr.paste(Image.fromarray(_arr))
 
 
 # --- board slabs: FR4 edges with copper layers, then the projected plan on top
